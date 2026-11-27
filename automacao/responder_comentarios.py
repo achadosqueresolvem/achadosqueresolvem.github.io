@@ -34,8 +34,10 @@ CSV_URL = ("https://docs.google.com/spreadsheets/d/e/2PACX-1vRNR3e-aXT3_U8IX_1Gb
 PALAVRAS = ("quero", "link", "eu quero", "manda", "me manda")
 RESPOSTA_PUBLICA = "Te mandei o link no direct! 📩"
 PAGINA = "https://achadosqueresolvem.github.io/"
+CANAL = "https://whatsapp.com/channel/0029Vb9V0zpE50Uls6eM6Z3d"
+CONVITE = "\n\n📲 Quer um achado por dia? Siga nosso canal no WhatsApp: " + CANAL
 MSG_GERAL = ("Oi! Aqui estão todos os achados, com os links de cada produto 👇\n" + PAGINA +
-             "\n\n#publi: são links de afiliado, posso receber comissão pela compra, sem custo extra para você. 💛")
+             "\n\n#publi: são links de afiliado, posso receber comissão pela compra, sem custo extra para você. 💛" + CONVITE)
 TOKEN = os.environ.get("IG_TOKEN") or "PROXY"
 if os.environ.get("GITHUB_ACTIONS") and TOKEN == "PROXY":
     sys.exit("ERRO: segredo IG_TOKEN não configurado no repositório (Settings → Secrets and variables → Actions).")
@@ -87,7 +89,7 @@ def mensagem(prod):
     if lista:
         texto += f"\nEle abre a lista {lista} no Mercado Livre: procure o produto pela foto.\n"
     texto += "\n#publi: é um link de afiliado, posso receber comissão pela compra, sem custo extra para você. 💛"
-    return texto
+    return texto + CONVITE
 
 
 def main():
