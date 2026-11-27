@@ -1,0 +1,26 @@
+name: Responder "comente QUERO"
+
+# A cada 15 minutos: manda o link do produto no direct para quem comentou "quero" num Reel
+# e responde no comentário. O token da Meta fica no segredo IG_TOKEN (nunca no código).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: responder-comentarios
+  cancel-in-progress: false
+
+jobs:
+  responder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Responder comentários
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 automacao/responder_comentarios.py
