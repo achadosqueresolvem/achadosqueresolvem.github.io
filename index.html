@@ -49,6 +49,7 @@ footer{margin-top:28px;text-align:center;color:#9fb0c8;font-size:.75rem;line-hei
   <p class="publi"><b>#publi</b> · Esta página contém links de afiliado do Mercado Livre: posso receber comissão por compras feitas por eles, sem custo extra para você.</p>
 
   <h2>Achados dos Reels</h2>
+  <div id="achados">
 
     <div class="card">
       <img src="img/AQR-003.jpg" alt="Kit 4 prateleiras organizadoras para armário" loading="lazy" width="96" height="96">
@@ -77,6 +78,7 @@ footer{margin-top:28px;text-align:center;color:#9fb0c8;font-size:.75rem;line-hei
         <a class="reel" href="https://www.instagram.com/reel/DgLWQAJI1gM/" rel="noopener">Ver o Reel de 25/11</a>
       </div>
     </div>
+  </div>
 
   <h2>Nossas listas</h2>
   <nav class="listas">
@@ -88,5 +90,27 @@ footer{margin-top:28px;text-align:center;color:#9fb0c8;font-size:.75rem;line-hei
 
   <footer>Preço, estoque e entrega são do Mercado Livre e podem mudar.<br>Atualizado em 27/11/2026.</footer>
 </div>
+<script>
+// Atualização automática: lê a aba "Página" da planilha publicada como CSV.
+// Se a leitura falhar, fica a lista fixa acima.
+const CSV_URL = "";
+function csv(t){const L=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+ if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++;}else if(ch=='"')q=false;else c+=ch;}
+ else if(ch=='"')q=true;else if(ch==','){r.push(c);c="";}
+ else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);L.push(r);r=[];c="";}else c+=ch;}
+ if(c||r.length){r.push(c);L.push(r);}return L;}
+const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
+const seguro=u=>/^https:\/\/(meli\.la|www\.instagram\.com|http2\.mlstatic\.com)\//.test(u)||/^img\//.test(u);
+if(CSV_URL){fetch(CSV_URL,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+ const L=csv(t.trim());const h=L.shift().map(x=>x.trim());
+ const rows=L.map(v=>Object.fromEntries(h.map((k,i)=>[k,(v[i]||"").trim()]))).filter(r=>r.id&&r.produto&&seguro(r.link)&&seguro(r.foto));
+ if(!rows.length)return;rows.sort((a,b)=>b.publicado_em.localeCompare(a.publicado_em));
+ document.getElementById("achados").innerHTML=rows.map((r,i)=>{const d=r.publicado_em.slice(8,10)+"/"+r.publicado_em.slice(5,7);
+  return `<div class="card"><img src="${esc(r.foto)}" alt="${esc(r.produto)}" loading="lazy" width="96" height="96">
+  <div class="info"><span class="tag">${esc(r.lista||"Achado")}</span>${i==0?'<span class="tag novo">Novo</span>':''}
+  <p class="nome">${esc(r.produto)}</p><a class="btn" href="${esc(r.link)}" rel="sponsored noopener">Ver no Mercado Livre</a>
+  ${r.reel&&seguro(r.reel)?`<a class="reel" href="${esc(r.reel)}" rel="noopener">Ver o Reel de ${d}</a>`:""}</div></div>`;}).join("");
+}).catch(()=>{});}
+</script>
 </body>
 </html>
