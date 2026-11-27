@@ -1,0 +1,46 @@
+name: Carrossel semanal "Achados da semana"
+
+# Todo domingo às 10h (Brasília): gera os slides com os produtos publicados na semana,
+# grava no site (as imagens precisam de URL pública) e publica o carrossel no Instagram.
+on:
+  schedule:
+    - cron: "0 13 * * 0"   # 13h UTC = 10h em Brasília
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar no Instagram? (false = só gera os slides)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: carrossel-semanal
+  cancel-in-progress: false
+
+jobs:
+  carrossel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Pillow
+        run: python3 -m pip install --quiet pillow
+      - name: Gerar slides
+        id: gerar
+        run: |
+          PASTA="carrossel/$(TZ=America/Sao_Paulo date +%Y-%m-%d)"
+          echo "pasta=$PASTA" >> "$GITHUB_OUTPUT"
+          python3 automacao/carrossel_semanal.py gerar --saida "$PASTA"
+      - name: Gravar slides no site
+        run: |
+          git config user.name "Achados que Resolvem"
+          git config user.email "achadosqueresolvem@users.noreply.github.com"
+          git add carrossel || true
+          git diff --cached --quiet || { git commit -m "Carrossel da semana ${{ steps.gerar.outputs.pasta }}" && git push; }
+      - name: Publicar no Instagram
+        if: github.event_name == 'schedule' || inputs.publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 automacao/carrossel_semanal.py publicar --saida "${{ steps.gerar.outputs.pasta }}"

@@ -33,6 +33,9 @@ CSV_URL = ("https://docs.google.com/spreadsheets/d/e/2PACX-1vRNR3e-aXT3_U8IX_1Gb
            "OHNmXi6TmdktTRQ4ov5YLzMRPw__/pub?gid=6&single=true&output=csv")
 PALAVRAS = ("quero", "link", "eu quero", "manda", "me manda")
 RESPOSTA_PUBLICA = "Te mandei o link no direct! 📩"
+PAGINA = "https://achadosqueresolvem.github.io/"
+MSG_GERAL = ("Oi! Aqui estão todos os achados, com os links de cada produto 👇\n" + PAGINA +
+             "\n\n#publi: são links de afiliado, posso receber comissão pela compra, sem custo extra para você. 💛")
 TOKEN = os.environ.get("IG_TOKEN") or "PROXY"
 if os.environ.get("GITHUB_ACTIONS") and TOKEN == "PROXY":
     sys.exit("ERRO: segredo IG_TOKEN não configurado no repositório (Settings → Secrets and variables → Actions).")
@@ -99,9 +102,7 @@ def main():
     midias = chamar("GET", f"{IG_ID}/media", {"fields": "id,permalink,timestamp", "limit": 25}).get("data", [])
     feitos, ignorados, erros = [], 0, []
     for m in midias:
-        prod = mapa.get((m.get("permalink") or "").rstrip("/"))
-        if not prod:
-            continue
+        prod = mapa.get((m.get("permalink") or "").rstrip("/"))  # None = carrossel/post geral: manda a página
         comentarios = chamar("GET", f"{m['id']}/comments",
                              {"fields": "id,text,timestamp,username,replies{username}", "limit": 50}).get("data", [])
         for c in comentarios:
@@ -112,14 +113,15 @@ def main():
             if c.get("username") == CONTA or quando < limite or ja or not pediu_link(c.get("text")):
                 ignorados += 1
                 continue
-            item = {"comentario": c["id"], "reel": m["permalink"], "produto": prod.get("produto")}
+            texto = mensagem(prod) if prod else MSG_GERAL
+            item = {"comentario": c["id"], "reel": m["permalink"], "produto": prod.get("produto") if prod else "(página com todos)"}
             if a.simular:
-                item["mensagem"] = mensagem(prod)
+                item["mensagem"] = texto
                 feitos.append(item)
                 continue
             try:
                 chamar("POST", f"{IG_ID}/messages",
-                       corpo={"recipient": {"comment_id": c["id"]}, "message": {"text": mensagem(prod)}})
+                       corpo={"recipient": {"comment_id": c["id"]}, "message": {"text": texto}})
             except RuntimeError as e:
                 # 1 mensagem por comentário: se já foi enviada antes, só falta a resposta pública
                 if "already" not in str(e).lower() and "2534022" not in str(e):
