@@ -1,0 +1,50 @@
+{
+  "atualizado_em": "27/11/2026",
+  "listas": [
+    {
+      "nome": "Casa e Organização",
+      "link": "https://meli.la/2ukb41P"
+    },
+    {
+      "nome": "Limpeza inteligente",
+      "link": "https://meli.la/2mBJUyb"
+    },
+    {
+      "nome": "Tecnologia e acessórios",
+      "link": "https://meli.la/1nsPo8W"
+    },
+    {
+      "nome": "Achadinhos Úteis",
+      "link": "https://meli.la/1HiHuz7"
+    }
+  ],
+  "reels": [
+    {
+      "id": "AQR-003",
+      "data": "27/11/2026",
+      "nome": "Kit 4 prateleiras organizadoras para armário",
+      "lista": "Casa e Organização",
+      "link": "https://meli.la/2ukb41P",
+      "foto": "img/AQR-003.jpg",
+      "reel": "https://www.instagram.com/reel/DgPolpWK7SJ/"
+    },
+    {
+      "id": "AQR-002",
+      "data": "25/11/2026",
+      "nome": "4 caixas organizadoras dobráveis para guarda-roupa",
+      "lista": "Casa e Organização",
+      "link": "https://meli.la/2bAH7nv",
+      "foto": "img/AQR-002.jpg",
+      "reel": "https://www.instagram.com/reel/DgLWQAJI1gM/"
+    },
+    {
+      "id": "AQR-TESTE",
+      "data": "25/11/2026",
+      "nome": "Porta-talheres organizador de gaveta",
+      "lista": "Casa e Organização",
+      "link": "https://meli.la/2ukb41P",
+      "foto": "img/AQR-TESTE.jpg",
+      "reel": "https://www.instagram.com/reel/DgK_sC2jK0u/"
+    }
+  ]
+}
