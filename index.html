@@ -75,30 +75,12 @@ footer{margin-top:28px;text-align:center;color:#9fb0c8;font-size:.75rem;line-hei
   <div id="achados">
 
     <div class="card" data-lista="Casa e Organização">
-      <img src="img/AQR-003.jpg" alt="Kit 4 prateleiras organizadoras para armário" loading="lazy" width="96" height="96">
-      <div class="info">
-        <span class="tag">Casa e Organização</span><span class="tag novo">Novo</span>
-        <p class="nome">Kit 4 prateleiras organizadoras para armário</p>
-        <a class="btn" href="https://meli.la/2ukb41P" rel="sponsored noopener">Ver na lista Casa e Organização</a><p class="dica">Abre a lista no Mercado Livre. Procure este produto pela foto.</p>
-        <a class="reel" href="https://www.instagram.com/reel/DgPolpWK7SJ/" rel="noopener">Ver o Reel de 27/11</a>
-      </div>
-    </div>
-    <div class="card" data-lista="Casa e Organização">
       <img src="img/AQR-TESTE.jpg" alt="Porta-talheres organizador de gaveta" loading="lazy" width="96" height="96">
       <div class="info">
-        <span class="tag">Casa e Organização</span>
+        <span class="tag">Casa e Organização</span><span class="tag novo">Novo</span>
         <p class="nome">Porta-talheres organizador de gaveta</p>
         <a class="btn" href="https://meli.la/2ukb41P" rel="sponsored noopener">Ver na lista Casa e Organização</a><p class="dica">Abre a lista no Mercado Livre. Procure este produto pela foto.</p>
         <a class="reel" href="https://www.instagram.com/reel/DgK_sC2jK0u/" rel="noopener">Ver o Reel de 25/11</a>
-      </div>
-    </div>
-    <div class="card" data-lista="Casa e Organização">
-      <img src="img/AQR-002.jpg" alt="4 caixas organizadoras dobráveis para guarda-roupa" loading="lazy" width="96" height="96">
-      <div class="info">
-        <span class="tag">Casa e Organização</span>
-        <p class="nome">4 caixas organizadoras dobráveis para guarda-roupa</p>
-        <a class="btn" href="https://meli.la/2bAH7nv" rel="sponsored noopener">Ver no Mercado Livre</a>
-        <a class="reel" href="https://www.instagram.com/reel/DgLWQAJI1gM/" rel="noopener">Ver o Reel de 25/11</a>
       </div>
     </div>
   </div>
@@ -109,15 +91,16 @@ footer{margin-top:28px;text-align:center;color:#9fb0c8;font-size:.75rem;line-hei
     <a href="https://meli.la/2mBJUyb" rel="sponsored noopener">Limpeza inteligente</a>
     <a href="https://meli.la/1nsPo8W" rel="sponsored noopener">Tecnologia e acessórios</a>
     <a href="https://meli.la/1HiHuz7" rel="sponsored noopener">Achadinhos Úteis</a>
+    <a href="https://meli.la/2Es1tAC" rel="sponsored noopener">Natal</a>
   </nav>
 
-  <footer>Preço, estoque e entrega são do Mercado Livre e podem mudar.<br>Atualizado em 27/11/2026.</footer>
+  <footer>Preço, estoque e entrega são do Mercado Livre e podem mudar.<br>Atualizado em 29/11/2026.</footer>
 </div>
 <script>
 // Atualização automática: lê a aba "Página" da planilha publicada como CSV.
 // Se a leitura falhar, fica a lista fixa acima.
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRNR3e-aXT3_U8IX_1GbzIJ5W_0RhvPOvfIUsPoFWPYoM1lwUB-OHNmXi6TmdktTRQ4ov5YLzMRPw__/pub?gid=6&single=true&output=csv";
-const LISTAS = {"https://meli.la/2ukb41P": "Casa e Organização", "https://meli.la/2mBJUyb": "Limpeza inteligente", "https://meli.la/1nsPo8W": "Tecnologia e acessórios", "https://meli.la/1HiHuz7": "Achadinhos Úteis"};  // link meli.la da lista -> nome
+const LISTAS = {"https://meli.la/2ukb41P": "Casa e Organização", "https://meli.la/2mBJUyb": "Limpeza inteligente", "https://meli.la/1nsPo8W": "Tecnologia e acessórios", "https://meli.la/1HiHuz7": "Achadinhos Úteis", "https://meli.la/2Es1tAC": "Natal"};  // link meli.la da lista -> nome
 // Link de lista: o botão diz para qual lista vai e a dica explica como achar o produto.
 function botao(r){const n=LISTAS[r.link];
  return n?`<a class="btn" href="${esc(r.link)}" rel="sponsored noopener">Ver na lista ${esc(n)}</a><p class="dica">Abre a lista no Mercado Livre. Procure este produto pela foto.</p>`
