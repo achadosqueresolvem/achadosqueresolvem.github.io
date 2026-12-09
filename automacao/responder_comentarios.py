@@ -79,6 +79,9 @@ def produtos_por_reel():
         link = (l.get("link") or "").strip()
         if reel and link.startswith("https://meli.la/"):
             mapa[reel] = l
+            # versões extras do Reel do mesmo produto (coluna "reels_extras", separadas por espaço)
+            for extra in (l.get("reels_extras") or "").split():
+                mapa[extra.strip().rstrip("/")] = l
     return mapa
 
 
